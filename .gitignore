@@ -1,0 +1,9 @@
+build/
+bin/
+out/
+dist/
+*.class
+*.war
+.metadata/
+.settings/
+sources.txt
