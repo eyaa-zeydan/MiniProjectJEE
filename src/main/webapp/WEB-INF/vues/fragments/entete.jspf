@@ -1,0 +1,59 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><c:out value="${empty titre ? 'Accueil' : titre}"/> — Hôtel ATLAS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css">
+    <script src="${pageContext.request.contextPath}/js/app.js" defer></script>
+</head>
+<body>
+<header class="entete-site">
+    <div class="conteneur nav-conteneur">
+        <a href="${pageContext.request.contextPath}/app/accueil" class="logo-atlas">
+            <span class="logo-embleme">&#10022;</span>
+            <span>HÔTEL <strong>ATLAS</strong></span>
+        </a>
+
+        <button type="button" class="bouton-menu" id="bouton-menu" aria-label="Ouvrir le menu">&#9776;</button>
+
+        <nav class="navigation" id="navigation-principale">
+            <a href="${pageContext.request.contextPath}/app/accueil" class="${pageActive eq 'accueil' ? 'actif' : ''}">Accueil</a>
+
+            <c:choose>
+                <c:when test="${empty sessionScope.utilisateur}">
+                    <a href="${pageContext.request.contextPath}/app/connexion" class="${pageActive eq 'connexion' ? 'actif' : ''}">Connexion</a>
+                    <a href="${pageContext.request.contextPath}/app/inscription" class="bouton bouton-dore">Inscription</a>
+                </c:when>
+                <c:otherwise>
+                    <span class="badge-utilisateur">
+                        Connecté : <strong><c:out value="${sessionScope.utilisateur.nomComplet}"/></strong>
+                    </span>
+                    <form method="post" action="${pageContext.request.contextPath}/app/deconnexion" class="form-inline">
+                        <button type="submit" class="bouton bouton-contour">Déconnexion</button>
+                    </form>
+                </c:otherwise>
+            </c:choose>
+        </nav>
+    </div>
+</header>
+
+<c:if test="${not empty succes or not empty erreur or not empty erreurs['global']}">
+    <div class="conteneur zone-alertes">
+        <c:if test="${not empty succes}">
+            <div class="alerte alerte-succes" role="status"><c:out value="${succes}"/></div>
+        </c:if>
+        <c:if test="${not empty erreur}">
+            <div class="alerte alerte-erreur" role="alert"><c:out value="${erreur}"/></div>
+        </c:if>
+        <c:if test="${not empty erreurs['global']}">
+            <div class="alerte alerte-erreur" role="alert"><c:out value="${erreurs['global']}"/></div>
+        </c:if>
+    </div>
+</c:if>

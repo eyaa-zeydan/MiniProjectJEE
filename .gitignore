@@ -1,6 +1,18 @@
+<<<<<<< HEAD
 bin/
 build/
 target/
 *.class
 .metadata/
 src/main/java/db.properties
+=======
+build/
+bin/
+out/
+dist/
+*.class
+*.war
+.metadata/
+.settings/
+sources.txt
+>>>>>>> 74ed1ee424c9d7036122f349f5dda94da1cc3f6f
